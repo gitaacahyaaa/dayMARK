@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e3">
+
+  <title>DAYMARK — One Day at a Time</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="top">
+      <a class="logo" href="#" data-view="today">DAYMARK<span>.</span></a>
+      <button class="tidy" id="tidy" type="button">Tidy up</button>
+    </header>
+
+    <main>
+
+      <!-- PAGE 01: TODAY -->
+      <section class="view active" data-page="today">
+
+        <div class="intro">
+
+          <div class="hello">
+            <div class="greeting-row">
+              <div>
+                <p class="greet" id="greeting">Good morning.</p>
+                <p class="meta" id="topDate"></p>
+              </div>
+
+              <div class="stamp">
+                <span id="stampMonth">NOV</span>
+                <b id="stampDay">27</b>
+              </div>
+            </div>
+
+            <h1>
+              Make room<br>
+              <em>for what</em><br>
+              matters.
+            </h1>
+          </div>
+
+          <!-- PROGRESS -->
+          <section class="ruler">
+
+            <div class="ruler-head">
+              <p class="pct">
+                <span id="pct">0</span><span>%</span>
+              </p>
+
+              <p class="meta" id="tally">0 done · 0 left</p>
+            </div>
+
+            <div class="progress-track">
+              <div id="progressFill"></div>
+            </div>
+
+            <div class="progress-bottom">
+              <p class="meta" id="progressNote">
+                One small step is enough.
+              </p>
+
+              <span class="meta" id="progressFraction">0 / 0</span>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- TASK LIST -->
+        <section class="list">
+
+          <div class="filters">
+            <button data-filter="all" aria-pressed="true" type="button">
+              All <i id="cAll">0</i>
+            </button>
+
+            <button data-filter="active" aria-pressed="false" type="button">
+              Active <i id="cActive">0</i>
+            </button>
+
+            <button data-filter="done" aria-pressed="false" type="button">
+              Completed <i id="cDone">0</i>
+            </button>
+          </div>
+
+          <ul id="tasks"></ul>
+
+          <div class="empty" id="empty" hidden>
+            <h2 id="emptyTitle">A clear day.</h2>
+            <p id="emptyText">Nothing planned yet.</p>
+          </div>
+
+          <p class="foot meta">Daymark — one day at a time.</p>
+
+          <form class="add" id="addForm" autocomplete="off">
+            <input id="newTask" type="text" maxlength="120" placeholder="What needs a mark today?"
+              aria-label="New task">
+
+            <button class="add-btn" type="submit" aria-label="Add task">
+              +
+            </button>
+          </form>
+
+        </section>
+
+      </section>
+
+
+      <!-- PAGE 02: PLANNER -->
+      <section class="view" data-page="planner" hidden>
+
+        <div class="page-heading">
+          <p class="eyebrow">YOUR PERSONAL SPACE / 02</p>
+
+          <h1 class="section-title">
+            Make a little<br>
+            <em>plan.</em>
+          </h1>
+
+          <p class="section-description">
+            A softer way to see what's ahead.
+          </p>
+        </div>
+
+        <!-- WEEKLY CALENDAR -->
+        <section class="calendar-section">
+
+          <div class="section-row">
+            <h2 id="plannerMonth">This week</h2>
+
+            <div class="calendar-controls">
+              <button id="prevWeek" type="button" aria-label="Previous week">←</button>
+              <button id="nextWeek" type="button" aria-label="Next week">→</button>
+            </div>
+          </div>
+
+          <div class="week-strip" id="weekStrip"></div>
+
+        </section>
+
+        <!-- SELECTED DATE -->
+        <section class="schedule-section">
+
+          <div class="section-row">
+            <h2 id="selectedDateLabel">Your schedule</h2>
+            <span class="meta" id="selectedCount">0 plans</span>
+          </div>
+
+          <div class="planner-tasks" id="plannerTasks">
+            <p class="planner-empty">
+              Your plans will appear here.
+            </p>
+          </div>
+
+          <form class="add planner-add" id="plannerAddForm" autocomplete="off">
+
+            <input id="plannerInput" type="text" maxlength="120" placeholder="Add something to this day..."
+              aria-label="Add a plan">
+
+            <button class="add-btn" type="submit" aria-label="Add plan">
+              +
+            </button>
+
+          </form>
+
+        </section>
+
+        <div class="planner-quote">
+          <span>A LITTLE REMINDER</span>
+          <p>"You don't have to do it all today."</p>
+        </div>
+
+      </section>
+
+
+      <!-- PAGE 03: INSIGHTS -->
+      <section class="view" data-page="insights" hidden>
+
+        <div class="page-heading">
+          <p class="eyebrow">YOUR PROGRESS / 03</p>
+
+          <h1 class="section-title">
+            Small steps,<br>
+            <em>big things.</em>
+          </h1>
+
+          <p class="section-description">
+            Every little effort deserves to be noticed.
+          </p>
+        </div>
+
+        <!-- COMPLETION -->
+        <section class="insight-feature">
+
+          <span class="eyebrow">TASK COMPLETION</span>
+
+          <div class="insight-number" id="completionRate">
+            0<small>%</small>
+          </div>
+
+          <p id="reflectionText">
+            Your progress starts with one small step.
+          </p>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="insight-stats">
+
+          <div class="stat-box">
+            <span class="eyebrow">COMPLETED</span>
+            <strong id="totalDone">0</strong>
+            <p>Tasks finished</p>
+          </div>
+
+          <div class="stat-box">
+            <span class="eyebrow">IN PROGRESS</span>
+            <strong id="totalTasks">0</strong>
+            <p>Total tasks</p>
+          </div>
+
+        </section>
+
+        <!-- WEEKLY CHART -->
+        <section class="weekly-section">
+
+          <div class="section-row">
+            <h2>Your little wins</h2>
+            <span class="meta">LAST 7 DAYS</span>
+          </div>
+
+          <div class="week-chart" id="weekChart"></div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="recent-section">
+
+          <div class="section-row">
+            <h2>Recent moments</h2>
+            <span class="meta" id="recentCount">0 ITEMS</span>
+          </div>
+
+          <div id="recentWins"></div>
+
+        </section>
+
+        <div class="planner-quote">
+          <span>KEEP THIS IN MIND</span>
+          <p>"Progress is still progress, no matter how small."</p>
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+
+      <button class="nav-link active" data-view="today" type="button">
+        <span class="nav-icon">⌂</span>
+        <span>Today</span>
+      </button>
+
+      <button class="nav-link" data-view="planner" type="button">
+        <span class="nav-icon">▦</span>
+        <span>Planner</span>
+      </button>
+
+      <button class="nav-link" data-view="insights" type="button">
+        <span class="nav-icon">↗</span>
+        <span>Insights</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
